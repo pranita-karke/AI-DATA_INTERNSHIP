@@ -1,3 +1,0 @@
-Weather Summary
-Hottest Day: 2026-04-24 (31.6°C)
-Coldest Day: 2026-04-30 (23.9°C)
