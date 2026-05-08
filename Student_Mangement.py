@@ -24,20 +24,6 @@ conn = get_connection()
 cursor = conn.cursor()
 
 
-cursor.execute("""
-CREATE TABLE IF NOT EXISTS students (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    name VARCHAR(255),
-    subject VARCHAR(100),
-    score INT,
-    grade VARCHAR(2),
-    passed BOOLEAN
-)
-""")
-
-conn.commit()
-
-
 students = [
     ("Ananya", "Math", 82),
     ("Sarita", "Science", 90),

@@ -1,0 +1,23 @@
+CAPSTONE SYSTEM REPORT
+========================================
+
+Total Posts: 100
+
+Posts Per User:
+User 1 -> 10 posts
+User 2 -> 10 posts
+User 3 -> 10 posts
+User 4 -> 10 posts
+User 5 -> 10 posts
+User 6 -> 10 posts
+User 7 -> 10 posts
+User 8 -> 10 posts
+User 9 -> 10 posts
+User 10 -> 10 posts
+
+Top 5 Longest Titles:
+Post ID 50 -> 79 characters
+Post ID 43 -> 78 characters
+Post ID 60 -> 76 characters
+Post ID 84 -> 76 characters
+Post ID 1 -> 74 characters

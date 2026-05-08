@@ -11,9 +11,9 @@ try:
     cursor = conn.cursor()
 
     def print_results(title, query):
-        print("\n" + "="*50)
+        
         print(title)
-        print("="*50)
+        
 
         cursor.execute(query)
         rows = cursor.fetchall()
