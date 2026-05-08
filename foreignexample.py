@@ -4,21 +4,17 @@ from datetime import date
 import random
 
 try:
-    # -------------------------
-    # CONNECT TO MYSQL
-    # -------------------------
+  
     conn = mysql.connector.connect(
         host="localhost",
         user="root",
-        password="your_password",
+        password="",
         database="store_db"
     )
 
     cursor = conn.cursor()
 
-    # -------------------------
-    # INSERT CUSTOMERS (NO DUPLICATES)
-    # -------------------------
+
     customers = [
         ("Restra", "Kathmandu"),
         ("Binal", "Bhaktapur"),
@@ -37,9 +33,7 @@ try:
         customers
     )
 
-    # -------------------------
-    # INSERT PRODUCTS (NO DUPLICATES)
-    # -------------------------
+   
     products = [
         ("Laptop", 600),
         ("Phone", 500),
@@ -58,18 +52,16 @@ try:
 
     conn.commit()
 
-    # -------------------------
-    # GET REAL IDS (SAFE)
-    # -------------------------
+    
     cursor.execute("SELECT customer_id FROM customers")
     customer_ids = [row[0] for row in cursor.fetchall()]
 
     cursor.execute("SELECT product_id FROM products")
     product_ids = [row[0] for row in cursor.fetchall()]
 
-    # -------------------------
+   
     # INSERT ORDERS
-    # -------------------------
+   
     orders = []
 
     for _ in range(20):
@@ -87,9 +79,9 @@ try:
 
     conn.commit()
 
-    # -------------------------
-    # QUERY 1 (FIXED - OPTION 3)
-    # -------------------------
+
+    # QUERY 1 
+    
     print("\n--- Total Money Spent Per Customer ---")
 
     query1 = """
@@ -107,17 +99,17 @@ try:
     for row in result1:
         print(row)
 
-    # -------------------------
+
     # QUERY 2
-    # -------------------------
+   
     print("\n--- Most Ordered Product ---")
 
     query2 = """
-    SELECT p.product_name, SUM(o.quantity) AS total_quantity
+    SELECT p.product_name, SUM(o.quantity) AS Total_quantity
     FROM orders o
     JOIN products p ON o.product_id = p.product_id
     GROUP BY p.product_id
-    ORDER BY total_quantity DESC
+    ORDER BY Total_quantity DESC
     LIMIT 1;
     """
 
@@ -125,13 +117,13 @@ try:
     for row in cursor.fetchall():
         print(row)
 
-    # -------------------------
+
     # QUERY 3
-    # -------------------------
+  
     print("\n--- Customers With More Than 2 Orders ---")
 
     query3 = """
-    SELECT c.customer_id, c.name, COUNT(o.order_id) AS total_orders
+    SELECT c.customer_id, c.name, COUNT(o.order_id) AS Total_orders
     FROM orders o
     JOIN customers c ON o.customer_id = c.customer_id
     GROUP BY c.customer_id, c.name
@@ -142,13 +134,13 @@ try:
     for row in cursor.fetchall():
         print(row)
 
-    # -------------------------
+   
     # QUERY 4
-    # -------------------------
+   
     print("\n--- Average Order Value Per City ---")
 
     query4 = """
-    SELECT c.city, AVG(p.price * o.quantity) AS avg_order_value
+    SELECT c.city, AVG(p.price * o.quantity) AS avg_order
     FROM orders o
     JOIN customers c ON o.customer_id = c.customer_id
     JOIN products p ON o.product_id = p.product_id
@@ -159,9 +151,7 @@ try:
     for row in cursor.fetchall():
         print(row)
 
-    # -------------------------
-    # EXPORT CSV
-    # -------------------------
+
     with open("revenue_report.csv", "w", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(["Customer ID", "Customer Name", "Total Spent"])
@@ -171,9 +161,6 @@ try:
 
     print("\nCSV file 'revenue_report.csv' created successfully!")
 
-# -------------------------
-# ERROR HANDLING
-# -------------------------
 except mysql.connector.Error as err:
     print("Database Error:", err)
     if conn:
@@ -182,9 +169,6 @@ except mysql.connector.Error as err:
 except Exception as e:
     print("General Error:", e)
 
-# -------------------------
-# CLEANUP
-# -------------------------
 finally:
     if 'cursor' in locals():
         cursor.close()

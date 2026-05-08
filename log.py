@@ -1,42 +1,36 @@
 import mysql.connector
-import requests
+import urllib.request
+import json
 from datetime import datetime
 
 API_URL = "https://jsonplaceholder.typicode.com/posts"
 
 try:
-    # -------------------------
-    # CONNECT DB
-    # -------------------------
+   
     conn = mysql.connector.connect(
         host="localhost",
         user="root",
-        password="your_password",
+        password="",
         database="monitor_db"
     )
 
     cursor = conn.cursor()
 
-    # -------------------------
-    # FETCH API DATA
-    # -------------------------
+ 
     try:
-        response = requests.get(API_URL)
-        response.raise_for_status()
-        posts_data = response.json()
+        with urllib.request.urlopen(API_URL) as response:
+            data = response.read()
+            posts_data = json.loads(data.decode("utf-8"))
     except Exception as e:
         print("API Error:", e)
         posts_data = []
 
-    # -------------------------
-    # CHECK IF FIRST RUN
-    # -------------------------
+    
     cursor.execute("SELECT COUNT(*) FROM posts")
     count = cursor.fetchone()[0]
 
-    # -------------------------
-    # FIRST RUN → INSERT ALL
-    # -------------------------
+
+    
     if count == 0:
         print("\nFirst run detected: inserting all posts...\n")
 
@@ -54,9 +48,8 @@ try:
         conn.commit()
         print("Initial data inserted successfully.")
 
-    # -------------------------
-    # NEXT RUN → DETECT CHANGES
-    # -------------------------
+    
+    
     else:
         print("\nChecking for changes...\n")
 
@@ -68,9 +61,8 @@ try:
                 stored_title = result[0]
                 api_title = post["title"]
 
-                # -------------------------
-                # MODIFIED CHECK
-                # -------------------------
+               
+                
                 if stored_title != api_title:
                     print(f"Change detected in post {post['id']}")
 
@@ -86,9 +78,8 @@ try:
 
         conn.commit()
 
-    # -------------------------
-    # REPORT 1: POST COUNT PER USER
-    # -------------------------
+   
+   
     print("\n--- Post Count Per User ---")
 
     cursor.execute("""
@@ -100,9 +91,8 @@ try:
     for row in cursor.fetchall():
         print(row)
 
-    # -------------------------
-    # REPORT 2: LATEST CHANGE LOG
-    # -------------------------
+    
+    
     print("\n--- Change Log (Latest Run) ---")
 
     cursor.execute("""
@@ -115,9 +105,8 @@ try:
     for row in cursor.fetchall():
         print(row)
 
-    # -------------------------
-    # REPORT 3: USER WITH MOST CHANGES
-    # -------------------------
+    
+   
     print("\n--- User with Most Changes ---")
 
     cursor.execute("""
